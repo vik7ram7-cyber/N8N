@@ -1,0 +1,254 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1rLyUN72y2eg6glF3mDzBFNsGSjuTP_axI_hsuFu0SnQ",
+          "mode": "list",
+          "cachedResultName": "N8N",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rLyUN72y2eg6glF3mDzBFNsGSjuTP_axI_hsuFu0SnQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rLyUN72y2eg6glF3mDzBFNsGSjuTP_axI_hsuFu0SnQ/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "67590783-f4ad-4e76-9f3f-76dafe08032d",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "5mHH56DPpRJFdmFm",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b45e2e46-fa0b-4155-8fe4-b38a1fd4a812",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.EMAIL }}",
+        "subject": "=Application for any available opening at {{ $('Loop Over Items').item.json['COMPANY'] }} - Vikram Singh",
+        "emailType": "text",
+        "message": "=Hi {{ $('Loop Over Items').item.json['HR '] }},  I hope you're doing well. I'm writing to apply for the . opportunity at {{ $('Loop Over Items').item.json['COMPANY'] }}.  A quick introduction: - MBA (Finance) with a background in credit risk and financial modelling - 1+ year of experience as a Debt Manager at IDFC FIRST Bank, handling a ₹12-15 crore monthly portfolio - Certified in AI in Finance and Agentic AI - Based in Pune  I've attached my resume for your review. If my profile fits the role, or any other open position, I'd be glad to speak with you at your convenience.  Thank you for your time and consideration.  Best regards, Vikram Singh +91-8777437790 vik7ram7@gmail.com",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        96
+      ],
+      "id": "ccee7172-7fea-4c55-9222-ca4806334c1f",
+      "name": "Send a message",
+      "webhookId": "e9f06af1-5739-45b7-b6fd-b9a3fb4ce24b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "xQRTCOsp3K2OX4Tp",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1rLyUN72y2eg6glF3mDzBFNsGSjuTP_axI_hsuFu0SnQ",
+          "mode": "list",
+          "cachedResultName": "N8N",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rLyUN72y2eg6glF3mDzBFNsGSjuTP_axI_hsuFu0SnQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rLyUN72y2eg6glF3mDzBFNsGSjuTP_axI_hsuFu0SnQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "CHECK": "SUCESS",
+            "EMAIL": "={{ $('Google Sheets Trigger').item.json.EMAIL }}"
+          },
+          "matchingColumns": [
+            "EMAIL"
+          ],
+          "schema": [
+            {
+              "id": "HR ",
+              "displayName": "HR ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "COMPANY",
+              "displayName": "COMPANY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "EMAIL",
+              "displayName": "EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "CHECK",
+              "displayName": "CHECK",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "D",
+              "displayName": "D",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        96
+      ],
+      "id": "fee1d31e-42b7-4a88-a9ee-28a5227e40d7",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9ULWJ8X0kFMLYKOi",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "15a50939-1916-43ce-90ba-8aa28a662535",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "89416739e5e27550f3f982fe16ed0a4cb1d8eca7768add0275b96d08babca6c9"
+  },
+  "nodeGroups": [],
+  "id": "FsYA5NS21BuzvULH",
+  "tags": []
+}
